@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctower01"]
+
+[ext_resource type="Script" path="res://scripts/tower/tower.gd" id="1_tower"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 150.0
+
+[node name="Tower" type="Node2D"]
+script = ExtResource("1_tower")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+
+[node name="RangeArea" type="Area2D" parent="."]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, -20)

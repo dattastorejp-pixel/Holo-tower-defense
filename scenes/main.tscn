@@ -1,13 +1,26 @@
-[gd_scene load_steps=2 format=3 uid="uid://bqmainscene"]
+[gd_scene load_steps=4 format=3 uid="uid://bqmainscene"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/wave/wave_manager.gd" id="2_wave"]
+
+[sub_resource type="Curve2D" id="Curve2D_path"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 80, 360, 0, 0, 0, 0, 300, 200, 0, 0, 0, 0, 500, 400, 0, 0, 0, 0, 700, 180, 0, 0, 0, 0, 900, 380, 0, 0, 0, 0, 1100, 250, 0, 0, 0, 0, 1200, 360)
+}
+point_count = 7
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Map" type="Node2D" parent="."]
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.12, 0.1, 0.18, 1)
 
 [node name="PathContainer" type="Node2D" parent="."]
+
+[node name="MainPath" type="Path2D" parent="PathContainer"]
+curve = SubResource("Curve2D_path")
 
 [node name="Towers" type="Node2D" parent="."]
 
@@ -15,4 +28,68 @@ script = ExtResource("1_main")
 
 [node name="Projectiles" type="Node2D" parent="."]
 
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("2_wave")
+
 [node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="GoldLabel" type="Label" parent="UI/HUD/TopBar"]
+layout_mode = 2
+text = "Holo Power: 250"
+
+[node name="LivesLabel" type="Label" parent="UI/HUD/TopBar"]
+layout_mode = 2
+text = "  Audience: 25"
+
+[node name="WaveLabel" type="Label" parent="UI/HUD/TopBar"]
+layout_mode = 2
+text = "  Wave: 0"
+
+[node name="StartWaveButton" type="Button" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -60.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Start Wave"
+
+[node name="BuildBar" type="HBoxContainer" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -80.0
+offset_right = 300.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
