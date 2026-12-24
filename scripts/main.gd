@@ -7,10 +7,15 @@ extends Node2D
 
 func _ready() -> void:
 	print("=== Holo Live: Stage Defense ===")
+	print("Project loaded successfully")
 	if status_label:
-		status_label.text = "Ready — pick a talent, click map, then Start Wave"
+		status_label.text = "Click a talent below, then click the map to place"
 	if wave_manager and path:
-		wave_manager.path = path
+		if wave_manager.get("path") != null or wave_manager.has_method("set"):
+			wave_manager.set("path", path)
+		# also try direct property
+		if "path" in wave_manager:
+			wave_manager.path = path
 	_setup_waves()
 
 func _setup_waves() -> void:
@@ -21,13 +26,18 @@ func _setup_waves() -> void:
 	var flying = load("res://data/enemies/flying_hate.tres")
 
 	if chat == null:
-		push_error("Failed to load enemy data. Check data/enemies/")
+		push_error("Failed to load enemy data")
+		if status_label:
+			status_label.text = "ERROR: missing enemy data"
 		return
+
+	var waves: Array = []
 
 	var w1 = WaveData.new()
 	w1.wave_number = 1
 	w1.clear_bonus = 35
 	w1.groups = [{"enemy": chat, "count": 8, "spacing": 0.65}]
+	waves.append(w1)
 
 	var w2 = WaveData.new()
 	w2.wave_number = 2
@@ -36,6 +46,7 @@ func _setup_waves() -> void:
 		{"enemy": chat, "count": 6, "spacing": 0.55},
 		{"enemy": raid, "count": 5, "spacing": 0.4}
 	]
+	waves.append(w2)
 
 	var w3 = WaveData.new()
 	w3.wave_number = 3
@@ -45,6 +56,7 @@ func _setup_waves() -> void:
 		{"enemy": anti, "count": 3, "spacing": 0.85},
 		{"enemy": flying, "count": 3, "spacing": 0.7}
 	]
+	waves.append(w3)
 
 	var w4 = WaveData.new()
 	w4.wave_number = 4
@@ -54,6 +66,7 @@ func _setup_waves() -> void:
 		{"enemy": anti, "count": 4, "spacing": 0.7},
 		{"enemy": whale, "count": 1, "spacing": 1.4}
 	]
+	waves.append(w4)
 
 	var w5 = WaveData.new()
 	w5.wave_number = 5
@@ -64,37 +77,36 @@ func _setup_waves() -> void:
 		{"enemy": anti, "count": 5, "spacing": 0.75},
 		{"enemy": whale, "count": 2, "spacing": 1.1}
 	]
+	waves.append(w5)
 
 	if wave_manager:
-		wave_manager.waves = [w1, w2, w3, w4, w5]
-		print("Waves loaded: ", wave_manager.waves.size())
+		wave_manager.set("waves", waves)
+		print("Waves ready: ", waves.size())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if GameState.selected_tower_data:
+		if GameState and GameState.selected_tower_data:
 			_try_place_tower(get_global_mouse_position())
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-		GameState.selected_tower_data = null
-		print("Deselected tower")
+		if GameState:
+			GameState.selected_tower_data = null
 
 func _try_place_tower(pos: Vector2) -> void:
 	var data = GameState.selected_tower_data
-	if not data:
+	if data == null:
 		return
 	if not GameState.spend_gold(data.cost):
-		print("Not enough Holo Power!")
 		if status_label:
 			status_label.text = "Not enough Holo Power!"
 		return
 	var tower_scene = load("res://scenes/tower/tower.tscn")
 	if tower_scene == null:
-		push_error("Could not load tower scene")
+		push_error("tower.tscn missing")
 		return
 	var tower = tower_scene.instantiate()
-	tower.data = data
+	tower.set("data", data)
 	tower.global_position = pos
 	towers_node.add_child(tower)
-	print("Placed ", data.display_name, " at ", pos)
 	if status_label:
 		status_label.text = "Placed %s" % data.display_name
 

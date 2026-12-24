@@ -13,12 +13,6 @@ point_count = 7
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Background" type="ColorRect" parent="."]
-offset_right = 1280.0
-offset_bottom = 720.0
-color = Color(0.18, 0.16, 0.28, 1)
-mouse_filter = 2
-
 [node name="PathContainer" type="Node2D" parent="."]
 
 [node name="MainPath" type="Path2D" parent="PathContainer"]
@@ -35,6 +29,15 @@ script = ExtResource("2_wave")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="Background" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.22, 0.18, 0.35, 1)
+
 [node name="HUD" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 15
@@ -45,48 +48,66 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_hud")
 
+[node name="Title" type="Label" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "Holo Live: Stage Defense"
+horizontal_alignment = 1
+
 [node name="TopBar" type="HBoxContainer" parent="UI/HUD"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = -16.0
-offset_bottom = 52.0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = -20.0
+offset_bottom = 110.0
 grow_horizontal = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 30
 
 [node name="GoldLabel" type="Label" parent="UI/HUD/TopBar"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.4, 1)
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
 theme_override_font_sizes/font_size = 22
 text = "Holo Power: 250"
 
 [node name="LivesLabel" type="Label" parent="UI/HUD/TopBar"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.7, 0.75, 1)
+theme_override_colors/font_color = Color(1, 0.65, 0.7, 1)
 theme_override_font_sizes/font_size = 22
 text = "Audience: 25"
 
 [node name="WaveLabel" type="Label" parent="UI/HUD/TopBar"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
 theme_override_font_sizes/font_size = 22
 text = "Wave: 0"
 
 [node name="StatusLabel" type="Label" parent="UI/HUD"]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -300.0
-offset_top = 60.0
-offset_right = 300.0
-offset_bottom = 90.0
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -20.0
+offset_right = 320.0
+offset_bottom = 20.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 18
-text = "Loading..."
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Click a talent below, then click the map to place"
 horizontal_alignment = 1
 
 [node name="StartWaveButton" type="Button" parent="UI/HUD"]
@@ -96,13 +117,13 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -180.0
-offset_top = -70.0
+offset_left = -190.0
+offset_top = -80.0
 offset_right = -20.0
 offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 20
 text = "Start Wave"
 
 [node name="BuildBar" type="HBoxContainer" parent="UI/HUD"]
@@ -112,11 +133,11 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -340.0
-offset_top = -90.0
-offset_right = 340.0
-offset_bottom = -20.0
+offset_left = -360.0
+offset_top = -100.0
+offset_right = 360.0
+offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 alignment = 1
