@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://bqmainscene"]
+[gd_scene load_steps=6 format=3 uid="uid://bqmainscene"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/wave/wave_manager.gd" id="2_wave"]
 [ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/fx/camera_shake.gd" id="4_cam"]
 
 [sub_resource type="Curve2D" id="Curve2D_path"]
 _data = {
@@ -12,6 +13,11 @@ point_count = 7
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+enabled = true
+script = ExtResource("4_cam")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="."]
 layer = -1
@@ -23,14 +29,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.15, 0.12, 0.24, 1)
+color = Color(0.14, 0.11, 0.22, 1)
 
 [node name="PathContainer" type="Node2D" parent="."]
 
 [node name="PathLine" type="Line2D" parent="PathContainer"]
 z_index = -2
-width = 22.0
-default_color = Color(0.45, 0.38, 0.62, 0.65)
+width = 24.0
+default_color = Color(0.48, 0.4, 0.68, 0.7)
 
 [node name="MainPath" type="Path2D" parent="PathContainer"]
 curve = SubResource("Curve2D_path")
@@ -45,7 +51,7 @@ curve = SubResource("Curve2D_path")
 visible = false
 
 [node name="GhostBody" type="Polygon2D" parent="Ghost"]
-color = Color(1, 1, 1, 0.45)
+color = Color(1, 1, 1, 0.4)
 polygon = PackedVector2Array(0, -24, 20, 0, 0, 24, -20, 0)
 
 [node name="WaveManager" type="Node" parent="."]
@@ -70,9 +76,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -280.0
-offset_top = 10.0
+offset_top = 8.0
 offset_right = 280.0
-offset_bottom = 48.0
+offset_bottom = 46.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.92, 1)
 theme_override_font_sizes/font_size = 26
@@ -84,9 +90,9 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 16.0
-offset_top = 52.0
+offset_top = 50.0
 offset_right = -16.0
-offset_bottom = 92.0
+offset_bottom = 90.0
 grow_horizontal = 2
 theme_override_constants/separation = 24
 
@@ -114,9 +120,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -360.0
-offset_top = 95.0
+offset_top = 92.0
 offset_right = 360.0
-offset_bottom = 125.0
+offset_bottom = 120.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 1, 0.95)
 theme_override_font_sizes/font_size = 17

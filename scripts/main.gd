@@ -14,7 +14,7 @@ func _ready() -> void:
 		wave_manager.set("path", path)
 	_setup_waves()
 	if status_label:
-		status_label.text = "Click a talent → click map to place  |  Right-click cancel"
+		status_label.text = "Click a talent → click map  |  Right-click cancel"
 	if ghost:
 		ghost.visible = false
 
@@ -27,7 +27,7 @@ func _draw_path() -> void:
 	var d = 0.0
 	while d <= length:
 		pts.append(curve.sample_baked(d))
-		d += 6.0
+		d += 5.0
 	path_line.points = pts
 
 func _setup_waves() -> void:
@@ -39,16 +39,16 @@ func _setup_waves() -> void:
 	if chat == null:
 		return
 	var waves: Array = []
-	var w1 = WaveData.new(); w1.wave_number = 1; w1.clear_bonus = 40
+	var w1 = WaveData.new(); w1.wave_number = 1; w1.clear_bonus = 45
 	w1.groups = [{"enemy": chat, "count": 8, "spacing": 0.7}]; waves.append(w1)
-	var w2 = WaveData.new(); w2.wave_number = 2; w2.clear_bonus = 50
-	w2.groups = [{"enemy": chat, "count": 6, "spacing": 0.55}, {"enemy": raid, "count": 6, "spacing": 0.4}]; waves.append(w2)
-	var w3 = WaveData.new(); w3.wave_number = 3; w3.clear_bonus = 60
-	w3.groups = [{"enemy": chat, "count": 5, "spacing": 0.5}, {"enemy": anti, "count": 3, "spacing": 0.9}, {"enemy": flying, "count": 3, "spacing": 0.7}]; waves.append(w3)
-	var w4 = WaveData.new(); w4.wave_number = 4; w4.clear_bonus = 85
-	w4.groups = [{"enemy": raid, "count": 10, "spacing": 0.35}, {"enemy": anti, "count": 4, "spacing": 0.75}, {"enemy": whale, "count": 1, "spacing": 1.5}]; waves.append(w4)
-	var w5 = WaveData.new(); w5.wave_number = 5; w5.clear_bonus = 130
-	w5.groups = [{"enemy": chat, "count": 8, "spacing": 0.45}, {"enemy": flying, "count": 6, "spacing": 0.55}, {"enemy": anti, "count": 5, "spacing": 0.7}, {"enemy": whale, "count": 2, "spacing": 1.1}]; waves.append(w5)
+	var w2 = WaveData.new(); w2.wave_number = 2; w2.clear_bonus = 55
+	w2.groups = [{"enemy": chat, "count": 6, "spacing": 0.55}, {"enemy": raid, "count": 6, "spacing": 0.38}]; waves.append(w2)
+	var w3 = WaveData.new(); w3.wave_number = 3; w3.clear_bonus = 65
+	w3.groups = [{"enemy": chat, "count": 5, "spacing": 0.5}, {"enemy": anti, "count": 3, "spacing": 0.9}, {"enemy": flying, "count": 3, "spacing": 0.65}]; waves.append(w3)
+	var w4 = WaveData.new(); w4.wave_number = 4; w4.clear_bonus = 90
+	w4.groups = [{"enemy": raid, "count": 10, "spacing": 0.32}, {"enemy": anti, "count": 4, "spacing": 0.75}, {"enemy": whale, "count": 1, "spacing": 1.5}]; waves.append(w4)
+	var w5 = WaveData.new(); w5.wave_number = 5; w5.clear_bonus = 140
+	w5.groups = [{"enemy": chat, "count": 8, "spacing": 0.42}, {"enemy": flying, "count": 6, "spacing": 0.5}, {"enemy": anti, "count": 5, "spacing": 0.7}, {"enemy": whale, "count": 2, "spacing": 1.0}]; waves.append(w5)
 	if wave_manager:
 		wave_manager.set("waves", waves)
 
@@ -89,4 +89,4 @@ func start_wave() -> void:
 	if wave_manager and wave_manager.has_method("start_next_wave"):
 		wave_manager.start_next_wave()
 		if status_label:
-			status_label.text = "Wave incoming — defend the stage!"
+			status_label.text = "Wave incoming!"
