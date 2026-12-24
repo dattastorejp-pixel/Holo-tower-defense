@@ -3,18 +3,14 @@ extends Node2D
 @onready var path: Path2D = $PathContainer/MainPath
 @onready var wave_manager: WaveManager = $WaveManager
 @onready var towers_node: Node2D = $Towers
-@onready var hud: Control = $UI/HUD
 
 func _ready() -> void:
 	print("=== Holo Live: Stage Defense ===")
-	print("Click a tower button, then click on the map to place.")
-	print("Press Start Wave when ready.")
+	print("1. Click a talent button at the bottom")
+	print("2. Click on the map to place them")
+	print("3. Press Start Wave")
 	wave_manager.path = path
 	_setup_waves()
-	# Attach HUD script if not already
-	if hud.get_script() == null:
-		hud.set_script(load("res://scripts/ui/hud_controller.gd"))
-		hud._ready()
 
 func _setup_waves() -> void:
 	var chat = load("res://data/enemies/chat_spammer.tres")
@@ -25,44 +21,43 @@ func _setup_waves() -> void:
 
 	var w1 = WaveData.new()
 	w1.wave_number = 1
-	w1.clear_bonus = 30
-	w1.preview_text = "First chatters appear..."
-	w1.groups = [{"enemy": chat, "count": 8, "spacing": 0.7}]
+	w1.clear_bonus = 35
+	w1.groups = [{"enemy": chat, "count": 8, "spacing": 0.65}]
 
 	var w2 = WaveData.new()
 	w2.wave_number = 2
-	w2.clear_bonus = 40
+	w2.clear_bonus = 45
 	w2.groups = [
-		{"enemy": chat, "count": 6, "spacing": 0.6},
-		{"enemy": raid, "count": 4, "spacing": 0.45}
+		{"enemy": chat, "count": 6, "spacing": 0.55},
+		{"enemy": raid, "count": 5, "spacing": 0.4}
 	]
 
 	var w3 = WaveData.new()
 	w3.wave_number = 3
-	w3.clear_bonus = 50
+	w3.clear_bonus = 55
 	w3.groups = [
-		{"enemy": chat, "count": 5, "spacing": 0.55},
-		{"enemy": anti, "count": 3, "spacing": 0.9},
-		{"enemy": flying, "count": 2, "spacing": 0.8}
+		{"enemy": chat, "count": 5, "spacing": 0.5},
+		{"enemy": anti, "count": 3, "spacing": 0.85},
+		{"enemy": flying, "count": 3, "spacing": 0.7}
 	]
 
 	var w4 = WaveData.new()
 	w4.wave_number = 4
-	w4.clear_bonus = 70
+	w4.clear_bonus = 80
 	w4.groups = [
-		{"enemy": raid, "count": 8, "spacing": 0.4},
+		{"enemy": raid, "count": 10, "spacing": 0.35},
 		{"enemy": anti, "count": 4, "spacing": 0.7},
-		{"enemy": whale, "count": 1, "spacing": 1.5}
+		{"enemy": whale, "count": 1, "spacing": 1.4}
 	]
 
 	var w5 = WaveData.new()
 	w5.wave_number = 5
-	w5.clear_bonus = 100
+	w5.clear_bonus = 120
 	w5.groups = [
-		{"enemy": chat, "count": 10, "spacing": 0.5},
-		{"enemy": flying, "count": 5, "spacing": 0.6},
-		{"enemy": anti, "count": 4, "spacing": 0.8},
-		{"enemy": whale, "count": 2, "spacing": 1.2}
+		{"enemy": chat, "count": 8, "spacing": 0.45},
+		{"enemy": flying, "count": 6, "spacing": 0.55},
+		{"enemy": anti, "count": 5, "spacing": 0.75},
+		{"enemy": whale, "count": 2, "spacing": 1.1}
 	]
 
 	wave_manager.waves = [w1, w2, w3, w4, w5]
@@ -73,6 +68,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_try_place_tower(get_global_mouse_position())
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		GameState.selected_tower_data = null
+		print("Deselected tower")
 
 func _try_place_tower(pos: Vector2) -> void:
 	var data = GameState.selected_tower_data
@@ -86,8 +82,7 @@ func _try_place_tower(pos: Vector2) -> void:
 	tower.data = data
 	tower.global_position = pos
 	towers_node.add_child(tower)
-	print("Placed ", data.display_name)
-	# Keep selection so you can place multiple
+	print("Placed ", data.display_name, " at ", pos)
 
 func start_wave() -> void:
 	wave_manager.start_next_wave()

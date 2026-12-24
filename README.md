@@ -2,62 +2,56 @@
 
 Hololive-themed tower defense built in **Godot 4**.
 
-Defend the concert stage from waves of chat, antis, and superchat whales using your favorite Hololive idols as towers.
+Defend the concert stage from waves of chat, antis, superchat whales and flying hate using Myth + friends as towers.
 
-## Status
+## Current Features (Playable Vertical Slice)
 
-Fresh project skeleton. Ready for Phase 1 development.
+- 6 playable towers: **Gura, Calli, Pekora, Ina, Ame, Kiara**
+- 5 enemy types: Chat Spammer, Anti, Superchat Whale, Raid Party, Flying Hate
+- 5 waves with increasing pressure
+- Path following enemies
+- Tower placement (click button → click map)
+- Targeting (First / furthest along path)
+- Projectiles + splash + slow (Pekora)
+- Economy (Holo Power) + Audience (lives)
+- Basic HUD
 
-## How to open
+## How to Play
 
-1. Install [Godot 4.3+](https://godotengine.org/download)
-2. Open this folder as a project
-3. Press F5 / Play
+1. Open the project in **Godot 4.3+**
+2. Press **F5**
+3. Click a talent button at the bottom
+4. Click on the map to place them (spend Holo Power)
+5. Press **Start Wave**
+6. Survive!
+
+Right-click to deselect the current tower.
+
+## Export to APK
+
+1. Project → Export → Add → Android
+2. Download Android export templates if needed
+3. Set package name / version
+4. Export → APK (debug is fine for testing)
 
 ## Project Structure
 
 ```
 res://
-├── data/
-│   ├── towers/          # TowerData .tres files
-│   ├── enemies/         # EnemyData .tres files
-│   └── waves/           # WaveData .tres files
-├── scenes/
-│   ├── main.tscn
-│   ├── tower/
-│   ├── enemy/
-│   └── ui/
-├── scripts/
-│   ├── autoload/
-│   ├── resources/
-│   └── ...
-├── assets/
-└── tests/
+├── data/towers/     # .tres TowerData
+├── data/enemies/    # .tres EnemyData
+├── scenes/          # main, tower, enemy, projectile
+├── scripts/         # all game logic
+└── ...
 ```
 
-## Build Plan
+## Next Ideas
 
-### Phase 1 – Core Data
-- [x] TowerData / EnemyData / WaveData resource classes
-- [ ] Populate starter towers (Gura, Calli, Pekora, Ina, Ame, Kiara...)
-- [ ] Populate starter enemies + first waves
+- Real sprites / pixel art for idols & enemies
+- Tower upgrades & sell
+- More targeting modes
+- Boss waves
+- Sound & juice
+- More gens (Council, Advent, Promise...)
 
-### Phase 2 – Map & Pathing
-- TileMapLayer stage + Path2D lanes
-
-### Phase 3 – Towers & Combat
-- Tower scene, targeting modes, projectiles, specials
-
-### Phase 4 – Economy & Waves
-- Holo Power, lives, wave manager, clear bonuses
-
-### Phase 5 – UI
-- HUD, build bar, tower info panel
-
-### Phase 6+ – Polish & Content
-
-## Exporting to APK
-
-1. Project → Export → Add → Android
-2. Install Android export templates
-3. Export debug APK for testing
+Built with love (and a lot of chaos) for Hololive fans.
