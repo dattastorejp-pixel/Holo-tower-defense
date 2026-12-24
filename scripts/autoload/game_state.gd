@@ -1,7 +1,5 @@
 extends Node
 
-## Global game state – Holo Power, lives, current wave, etc.
-
 signal gold_changed(new_amount: int)
 signal lives_changed(new_amount: int)
 signal wave_changed(new_wave: int)
@@ -25,9 +23,8 @@ var current_wave: int = 0:
 		current_wave = value
 		wave_changed.emit(current_wave)
 
-var is_fast_forward: bool = false
 var selected_tower_data: TowerData = null
-var game_speed: float = 1.0
+var is_fast_forward: bool = false
 
 func add_gold(amount: int) -> void:
 	gold += amount
@@ -43,5 +40,4 @@ func take_damage(amount: int = 1) -> void:
 
 func toggle_fast_forward() -> void:
 	is_fast_forward = not is_fast_forward
-	game_speed = 2.0 if is_fast_forward else 1.0
-	Engine.time_scale = game_speed
+	Engine.time_scale = 2.2 if is_fast_forward else 1.0
