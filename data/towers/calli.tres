@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"calli"
+display_name = "Mori Calliope"
+description = "Death scythe deals splash damage to nearby enemies."
+cost = 160
+sell_refund_percent = 0.7
+upgrade_cost = 240
+damage = 18.0
+range_radius = 160.0
+fire_rate = 0.85
+projectile_speed = 380.0
+splash_radius = 55.0
+can_hit_flying = true
+armor_pierce = 0.0
+special_type = &"none"
+special_value = 0.0

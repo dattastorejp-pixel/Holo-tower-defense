@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gura"
+display_name = "Gawr Gura"
+description = "Apex predator. High single-target damage with her trident."
+cost = 120
+sell_refund_percent = 0.7
+upgrade_cost = 180
+damage = 28.0
+range_radius = 180.0
+fire_rate = 1.1
+projectile_speed = 450.0
+splash_radius = 0.0
+can_hit_flying = true
+armor_pierce = 0.15
+special_type = &"none"
+special_value = 0.0

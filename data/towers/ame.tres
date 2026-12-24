@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TowerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tower_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ame"
+display_name = "Amelia Watson"
+description = "Time traveler detective. Excels against flying enemies."
+cost = 150
+sell_refund_percent = 0.7
+upgrade_cost = 220
+damage = 22.0
+range_radius = 190.0
+fire_rate = 1.25
+projectile_speed = 500.0
+splash_radius = 0.0
+can_hit_flying = true
+armor_pierce = 0.25
+special_type = &"none"
+special_value = 0.0
