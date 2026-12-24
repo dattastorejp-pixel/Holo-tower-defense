@@ -1,15 +1,16 @@
 extends Node2D
 
 @onready var path: Path2D = $PathContainer/MainPath
-@onready var wave_manager: WaveManager = $WaveManager
+@onready var wave_manager: Node = $WaveManager
 @onready var towers_node: Node2D = $Towers
+@onready var status_label: Label = $UI/HUD/StatusLabel
 
 func _ready() -> void:
 	print("=== Holo Live: Stage Defense ===")
-	print("1. Click a talent button at the bottom")
-	print("2. Click on the map to place them")
-	print("3. Press Start Wave")
-	wave_manager.path = path
+	if status_label:
+		status_label.text = "Ready — pick a talent, click map, then Start Wave"
+	if wave_manager and path:
+		wave_manager.path = path
 	_setup_waves()
 
 func _setup_waves() -> void:
@@ -18,6 +19,10 @@ func _setup_waves() -> void:
 	var whale = load("res://data/enemies/superchat_whale.tres")
 	var raid = load("res://data/enemies/raid_party.tres")
 	var flying = load("res://data/enemies/flying_hate.tres")
+
+	if chat == null:
+		push_error("Failed to load enemy data. Check data/enemies/")
+		return
 
 	var w1 = WaveData.new()
 	w1.wave_number = 1
@@ -60,7 +65,9 @@ func _setup_waves() -> void:
 		{"enemy": whale, "count": 2, "spacing": 1.1}
 	]
 
-	wave_manager.waves = [w1, w2, w3, w4, w5]
+	if wave_manager:
+		wave_manager.waves = [w1, w2, w3, w4, w5]
+		print("Waves loaded: ", wave_manager.waves.size())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -76,13 +83,23 @@ func _try_place_tower(pos: Vector2) -> void:
 		return
 	if not GameState.spend_gold(data.cost):
 		print("Not enough Holo Power!")
+		if status_label:
+			status_label.text = "Not enough Holo Power!"
 		return
-	var tower_scene = preload("res://scenes/tower/tower.tscn")
-	var tower = tower_scene.instantiate() as Tower
+	var tower_scene = load("res://scenes/tower/tower.tscn")
+	if tower_scene == null:
+		push_error("Could not load tower scene")
+		return
+	var tower = tower_scene.instantiate()
 	tower.data = data
 	tower.global_position = pos
 	towers_node.add_child(tower)
 	print("Placed ", data.display_name, " at ", pos)
+	if status_label:
+		status_label.text = "Placed %s" % data.display_name
 
 func start_wave() -> void:
-	wave_manager.start_next_wave()
+	if wave_manager and wave_manager.has_method("start_next_wave"):
+		wave_manager.start_next_wave()
+		if status_label:
+			status_label.text = "Wave started!"
