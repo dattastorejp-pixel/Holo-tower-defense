@@ -1,0 +1,111 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set Godot version
+        run: echo "GODOT_VERSION=4.3-stable" >> $GITHUB_ENV
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-templates
+
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          cd ~/godot
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          unzip -q Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          mv Godot_v${GODOT_VERSION}_linux.x86_64 godot
+          chmod +x godot
+
+      - name: Download Android export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          cd /tmp
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz
+          unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz
+          # Templates are inside templates/
+          cp templates/android* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/ || true
+          # Also try common naming
+          ls -la templates/ || true
+          cp -r templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/ 2>/dev/null || true
+
+      - name: Setup Java (for signing / future Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Create debug keystore if missing
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Ensure export_presets.cfg exists
+        run: |
+          if [ ! -f export_presets.cfg ]; then
+            echo "export_presets.cfg missing – should have been committed"
+            exit 1
+          fi
+
+      - name: Export Android debug APK
+        run: |
+          mkdir -p build
+          ~/godot/godot --headless --path . --export-debug "Android" build/HoloLiveStageDefense-debug.apk
+        continue-on-error: true
+
+      - name: Check if APK was created
+        id: check_apk
+        run: |
+          if [ -f build/HoloLiveStageDefense-debug.apk ]; then
+            echo "apk_exists=true" >> $GITHUB_OUTPUT
+            ls -lh build/
+          else
+            echo "apk_exists=false" >> $GITHUB_OUTPUT
+            echo "APK not found. Listing project root:"
+            ls -la
+            echo "Godot version check:"
+            ~/godot/godot --version || true
+          fi
+
+      - name: Upload APK artifact
+        if: steps.check_apk.outputs.apk_exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoloLiveStageDefense-debug-apk
+          path: build/HoloLiveStageDefense-debug.apk
+          retention-days: 14
+
+      - name: Fail if no APK
+        if: steps.check_apk.outputs.apk_exists != 'true'
+        run: |
+          echo "Failed to produce APK. Common causes:"
+          echo "1. Export templates path / version mismatch"
+          echo "2. export_presets.cfg preset name mismatch"
+          echo "3. Missing resources / project errors"
+          exit 1
